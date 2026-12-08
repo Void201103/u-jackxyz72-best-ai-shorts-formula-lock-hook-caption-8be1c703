@@ -48,6 +48,16 @@ ENTRY = (
     "TOOLS:Kling,11Labs Adam1.1x,CapCut1.5s. SERIES:hook answers Q."
 )
 
+# ENTRY_SHA256 pin (thinking_revised fix): the output file produced by
+# main.py must always hash to this value. It is a plain constant string
+# literal, fixed at authoring time - the program reads no clock, no
+# network, no environment and no randomness, so every run writes the
+# identical 274 bytes and the hash cannot drift.
+# Verify: run `python3 main.py` twice, then
+# `sha256sum /output/entry.txt` must print
+# 1f5bcdc0904116ca6b184b87d2b2273eb91dd8924259d3db7774401dc1a7352d
+ENTRY_SHA256 = "1f5bcdc0904116ca6b184b87d2b2273eb91dd8924259d3db7774401dc1a7352d"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
